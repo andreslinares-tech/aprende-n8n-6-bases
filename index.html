@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Las 6 bases · Checklist de recursos</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+  :root{
+    --bg:#0a0a0f; --panel:#13131c; --panel2:#1a1a26; --border:#26263a;
+    --txt:#e7e7f0; --muted:#9a9ab0; --faint:#6b6b82;
+    --purple:#a855f7; --blue:#3b82f6; --green:#22c55e; --amber:#f59e0b;
+    --pink:#ec4899; --red:#ef4444;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:radial-gradient(ellipse at top,#15101f 0%,var(--bg) 55%);color:var(--txt);
+    font-family:'Inter',system-ui,sans-serif;line-height:1.6;padding:32px 18px 80px;min-height:100vh}
+  .wrap{max-width:920px;margin:0 auto}
+  h1{font-family:'Space Grotesk';font-size:2.1rem;font-weight:700;letter-spacing:-.02em;line-height:1.15;
+    background:linear-gradient(120deg,#fff 10%,var(--purple) 60%,var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);font-size:.98rem;margin-top:10px;max-width:680px}
+  .meta{color:var(--faint);font-size:.8rem;margin-top:6px}
+
+  /* progress */
+  .progress-wrap{position:sticky;top:0;z-index:20;background:rgba(10,10,15,.82);backdrop-filter:blur(12px);
+    border:1px solid var(--border);border-radius:16px;padding:16px 20px;margin:26px 0 8px;
+    display:flex;align-items:center;gap:18px;box-shadow:0 8px 30px rgba(0,0,0,.4)}
+  .ring{--p:0;width:54px;height:54px;border-radius:50%;flex:none;
+    background:conic-gradient(var(--green) calc(var(--p)*1%),#26263a 0);display:grid;place-items:center}
+  .ring::before{content:'';width:40px;height:40px;border-radius:50%;background:var(--panel);position:absolute}
+  .ring span{position:relative;font-family:'Space Grotesk';font-weight:700;font-size:.82rem}
+  .pbar-info{flex:1}
+  .pbar-track{height:8px;background:#26263a;border-radius:99px;overflow:hidden;margin-top:8px}
+  .pbar-fill{height:100%;width:0;background:linear-gradient(90deg,var(--green),#4ade80);border-radius:99px;transition:width .4s ease}
+  .pbar-label{font-size:.85rem;color:var(--muted)}
+  .pbar-label b{color:var(--txt);font-family:'Space Grotesk'}
+  .reset{margin-left:auto;background:transparent;border:1px solid var(--border);color:var(--faint);
+    font-size:.75rem;padding:6px 12px;border-radius:8px;cursor:pointer;transition:.2s}
+  .reset:hover{color:var(--red);border-color:var(--red)}
+
+  /* sections */
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:20px 22px;margin-top:18px;
+    position:relative;overflow:hidden}
+  .card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent,var(--blue))}
+  .htitle{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .num{font-family:'Space Grotesk';font-weight:700;font-size:1.05rem;width:30px;height:30px;border-radius:9px;
+    display:grid;place-items:center;background:var(--accent,var(--blue));color:#0a0a0f;flex:none}
+  .htitle h2{font-family:'Space Grotesk';font-size:1.18rem;font-weight:600}
+  .htitle .what{color:var(--muted);font-weight:400;font-size:.95rem;font-style:italic}
+  .hot{font-size:.68rem;background:rgba(239,68,68,.15);color:#fca5a5;border:1px solid rgba(239,68,68,.3);
+    padding:2px 8px;border-radius:99px;font-weight:600;letter-spacing:.03em}
+  .note{color:var(--faint);font-size:.86rem;margin:10px 0 14px;border-left:2px solid var(--border);padding-left:12px}
+  .note b{color:var(--muted)}
+
+  /* checklist item */
+  ul{list-style:none}
+  li.item{display:flex;align-items:flex-start;gap:12px;padding:10px 12px;border-radius:10px;transition:background .15s;
+    border:1px solid transparent}
+  li.item:hover{background:var(--panel2);border-color:var(--border)}
+  .cb{appearance:none;width:20px;height:20px;border:2px solid var(--faint);border-radius:6px;flex:none;margin-top:3px;
+    cursor:pointer;position:relative;transition:.18s}
+  .cb:checked{background:var(--green);border-color:var(--green)}
+  .cb:checked::after{content:'✓';position:absolute;inset:0;display:grid;place-items:center;color:#0a0a0f;font-size:.8rem;font-weight:900}
+  .it-body{flex:1;min-width:0}
+  .it-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .tag{font-size:.66rem;font-weight:600;padding:2px 7px;border-radius:6px;letter-spacing:.02em;flex:none}
+  .tag.video{background:rgba(236,72,153,.15);color:#f9a8d4}
+  .tag.guia{background:rgba(59,130,246,.15);color:#93c5fd}
+  .tag.oficial{background:rgba(168,85,247,.15);color:#d8b4fe}
+  .tag.repo{background:rgba(245,158,11,.15);color:#fcd34d}
+  li.item a{color:var(--txt);text-decoration:none;font-weight:500;font-size:.95rem}
+  li.item a:hover{color:var(--purple);text-decoration:underline}
+  li.item.done a{color:var(--faint);text-decoration:line-through}
+  .it-desc{color:var(--faint);font-size:.82rem;margin-top:2px}
+  .src{color:var(--faint);font-size:.78rem;white-space:nowrap}
+
+  /* order map */
+  .order{background:linear-gradient(135deg,#16121f,#0f0f17);border:1px solid var(--border);border-radius:16px;
+    padding:22px;margin-top:26px}
+  .order h2{font-family:'Space Grotesk';font-size:1.15rem;margin-bottom:4px}
+  .steps{display:flex;flex-direction:column;gap:0;margin-top:14px}
+  .step{display:flex;align-items:center;gap:14px;padding:11px 0;position:relative}
+  .step:not(:last-child)::after{content:'';position:absolute;left:15px;top:42px;bottom:-11px;width:2px;background:var(--border)}
+  .dot{width:32px;height:32px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:.9rem;z-index:1;
+    background:var(--panel2);border:2px solid var(--accent,var(--blue))}
+  .step-txt b{font-family:'Space Grotesk';font-weight:600;font-size:.96rem}
+  .step-txt span{color:var(--faint);font-size:.82rem;display:block}
+  .time{margin-left:auto;font-size:.74rem;color:var(--faint);background:var(--panel2);padding:3px 9px;border-radius:7px;flex:none}
+
+  footer{margin-top:34px;text-align:center;color:var(--faint);font-size:.8rem}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--green);
+    color:#0a0a0f;font-weight:600;padding:12px 22px;border-radius:12px;font-size:.9rem;transition:.4s;opacity:0;z-index:50}
+  .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Las 6 bases de n8n<br>Checklist de recursos</h1>
+  <p class="sub">Un recurso por base para <b>dirigir y debuggear</b> lo que Cloud Code te arma — no para programar. Marcá lo que vayas viendo; tu progreso se guarda solo en este navegador.</p>
+  <p class="meta">ALCONSULTING / APRENDIZAJE · complementa al doc <b>01-BASES-CONCEPTUALES-DEBUG.md</b> · 2026-06-06</p>
+
+  <div class="progress-wrap">
+    <div class="ring" id="ring"><span id="ringPct">0%</span></div>
+    <div class="pbar-info">
+      <div class="pbar-label"><b id="doneCount">0</b> de <b id="totalCount">0</b> recursos vistos</div>
+      <div class="pbar-track"><div class="pbar-fill" id="pfill"></div></div>
+    </div>
+    <button class="reset" id="resetBtn">Reiniciar</button>
+  </div>
+
+  <!-- PANORAMA -->
+  <div class="card" style="--accent:var(--green)">
+    <div class="htitle"><span class="num">0</span><h2>Panorama</h2><span class="what">opcional — el mapa entero antes de las piezas</span></div>
+    <p class="note">Si vas con prisa, salteá esto y andá directo base por base.</p>
+    <ul>
+      <li class="item"><input type="checkbox" class="cb"><div class="it-body"><div class="it-top"><span class="tag video">VIDEO</span><a href="https://www.youtube.com/watch?v=6CdgFR0VsVI" target="_blank">Curso N8N desde CERO para principiantes (2025)</a></div><div class="it-desc">Visión completa en un video · español · YouTube</div></div></li>
+      <li class="item"><input type="checkbox" class="cb"><div class="it-body"><div class="it-top"><span class="tag video">PLAYLIST</span><a href="https://www.youtube.com/playlist?list=PLaz2T7OuceJkW1eVvT2uon8PhVzmS0A7i" target="_blank">Curso n8n Cero a Experto (serie por capítulos)</a></div><div class="it-desc">Saltás al capítulo que necesites · YouTube</div></div></li>
+      <li class="item"><input type="checkbox" class="cb"><div class="it-body"><div class="it-top"><span class="tag guia">GUÍA</span><a href="https://n8nhispano.com/n8n-para-principiantes/" target="_blank">n8n para Principiantes</a></div><div class="it-desc">La guía escrita más clara en español · n8nhispano.com</div></div></li>
+    </ul>
+  </div>
+
+  <!-- 1 NODO -->
+  <div class="card" style="--accent:var(--blue)">
+    <div class="htitle"><span class="num">1</span><h2>Nodo</h2><span class="what">una acción</span></div>
+    <p class="note"><b>Qué buscás:</b> cada cajita = una acción. Ejecutás <i>nodo por nodo</i> para debuggear. Paralelo directo: un step de Workflow de GHL.</p>
+    <ul>
+      <li class="item"><input type="checkbox" class="cb"><div class="it-body"><div class="it-top"><span class="tag video">VIDEO</span><a href="https://toplearning.academy/courses/ia-3/lessons/1-2-como-funciona-n8n-domina-los-nodos-conexiones-flujos-y-la-logica-detras-de-automatizaciones-profesionales/" target="_blank">Cómo funciona n8n: nodos, conexiones y flujos</a></div><div class="it-desc">Top Learning · lección enfocada</div></div></li>
+      <li class="item"><input type="checkbox" class="cb"><div class="it-body"><div class="it-top"><span class="tag guia">GUÍA</span><a href="https://n8nhispano.com/nodos-n8n-guia-completa/" target="_blank">Nodos n8n: guía completa de los bloques</a></div><div class="it-desc">n8nhispano.com</div></div></li>
+    </ul>
+  </div>
+
+  <!-- 2 TRIGGER -->
+  <div class="card" style="--accent:var(--purple)">
+    <div class="htitle"><span class="num">2</span><h2>Trigger</h2><span class="what">qué arranca el flujo</span></div>
+    <p class="note"><b>Qué buscás:</b> los 3 triggers básicos (Manual / Schedule / Webhook). Para GHL importan Webhook (mensaje entrante) y Schedule (follow-ups).</p>
+    <ul>
+      <li class="item"><input type="checkbox" class="cb"><div class="it-body"><div class="it-top"><span class="tag guia">GUÍA</span><span class="hot">🔥 CLAVE</span><a href="https://www.lozkorp.com/single-post/serie-n8n-iv-triggers-en-n8n-c%C3%B3mo-se-ejecutan-tus-workflows" target="_blank">Triggers en n8n: cómo se ejecutan tus workflows</a></div><div class="it-desc">Lozkorp · los 3 tipos explicados</div></div></li>
+    </ul>
+  </div>
+
+  <!-- 3 WEBHOOK -->
+  <div class="card" style="--accent:var(--green)">
+    <div class="htitle"><span class="num">3</span><h2>Webhook</h2><span class="what">la URL que recibe datos de afuera</span><span class="hot">🔥 EL QUE MÁS SE TRABA</span></div>
+    <p class="note"><b>Qué buscás:</b> diferencia <b>URL test vs production</b> y <b>workflow Activo</b>. Es donde GHL conecta con n8n ("Inbound Webhook").</p>
+    <ul>
+      <li class="item"><input type="checkbox" class="cb"><div class="it-body"><div class="it-top"><span class="tag video">VIDEO</span><a href="https://www.youtube.com/watch?v=4Q0OUs9Vspc" target="_blank">Webhooks en N8N: de principiante a experto</a></div><div class="it-desc">YouTube · el más completo</div></div></li>
+      <li class="item"><input type="checkbox" class="cb"><div class="it-body"><div class="it-top"><span class="tag video">VIDEO</span><a href="https://www.youtube.com/watch?v=ozwJpgs7TBQ" target="_blank">Aprende Webhooks en n8n fácil y rápido</a></div><div class="it-desc">YouTube · corto</div></div></li>
+      <li class="item"><input type="checkbox" class="cb"><div class="it-body"><div class="it-top"><span class="tag guia">GUÍA</span><span class="hot">🔥</span><a href="https://n8nhispano.com/n8n-webhooks-tutorial-paso-a-paso/" target="_blank">Webhooks n8n paso a paso (test vs production)</a></div><div class="it-desc">n8nhispano.com · el bug clásico explicado</div></div></li>
+      <li class="item"><input type="checkbox" class="cb"><div class="it-body"><div class="it-top"><span class="tag oficial">OFICIAL</span><a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook/" target="_blank">Webhook node (referencia)</a></div><div class="it-desc">docs.n8n.io</div></div></li>
+    </ul>
+  </div>
+
+  <!-- 4 MAPEO -->
+  <div class="card" style="--accent:var(--pink)">
+    <div class="htitle"><span class="num">4</span><h2>Variable / Mapeo</h2><span class="what">cómo un nodo le pasa datos al siguiente</span><span class="hot">🔥 BUG #1 REAL</span></div>
+    <p class="note"><b>Qué buscás:</b> la sintaxis <code>{{ $json.campo }}</code> y por qué un campo "sale vacío". Idéntico a los merge tags de GHL <code>{{contact.phone}}</code>.</p>
+    <ul>
+      <li class="item"><input type="checkbox" class="cb"><div class="it-body"><div class="it-top"><span class="tag video">VIDEO</span><a href="https://va360.academy/lessons/manejo-de-expresiones-y-variables-en-n8n/" target="_blank">Manejo de expresiones y variables en n8n</a></div><div class="it-desc">VA360 Academy</div></div></li>
+      <li class="item"><input type="checkbox" class="cb"><div class="it-body"><div class="it-top"><span class="tag guia">GUÍA</span><a href="https://platzi.com/cursos/n8n-profesional/expresiones-de-sistema-en-n8n-para-flujo/" target="_blank">Expresiones de sistema en n8n</a></div><div class="it-desc">Platzi · $json, $now, etc.</div></div></li>
+      <li class="item"><input type="checkbox" class="cb"><div class="it-body"><div class="it-top"><span class="tag oficial">OFICIAL</span><span class="hot">🔥</span><a href="https://docs.n8n.io/data/data-mapping/data-mapping-expressions/" target="_blank">Data mapping en el editor de expresiones</a></div><div class="it-desc">docs.n8n.io</div></div></li>
+    </ul>
+  </div>
+
+  <!-- 5 CREDENTIAL -->
+  <div class="card" style="--accent:var(--amber)">
+    <div class="htitle"><span class="num">5</span><h2>Credential</h2><span class="what">la llave autenticada de cada app</span></div>
+    <p class="note"><b>Qué buscás:</b> se configura UNA vez y se reusa. Errores <b>401/403</b> son siempre de credencial. En GHL esto = tu <b>PIT token</b> con sus scopes.</p>
+    <ul>
+      <li class="item"><input type="checkbox" class="cb"><div class="it-body"><div class="it-top"><span class="tag guia">GUÍA</span><span class="hot">🔥</span><a href="https://www.hostinger.com/es/tutoriales/como-utilizar-una-api-en-n8n" target="_blank">Cómo integrar APIs en n8n paso a paso</a></div><div class="it-desc">Hostinger · crear y pegar credenciales</div></div></li>
+      <li class="item"><input type="checkbox" class="cb"><div class="it-body"><div class="it-top"><span class="tag guia">CONCEPTO</span><a href="https://automategeniushub.com/guide-to-n8n-credentials/" target="_blank">n8n Credentials: OAuth2, API Keys, autenticación</a></div><div class="it-desc">AutomateGeniusHub · inglés, muy claro</div></div></li>
+      <li class="item"><input type="checkbox" class="cb"><div class="it-body"><div class="it-top"><span class="tag oficial">OFICIAL</span><a href="https://docs.n8n.io/api/authentication/" target="_blank">Autenticación / API keys</a></div><div class="it-desc">docs.n8n.io</div></div></li>
+    </ul>
+  </div>
+
+  <!-- 6 JSON -->
+  <div class="card" style="--accent:var(--pink)">
+    <div class="htitle"><span class="num">6</span><h2>JSON</h2><span class="what">el formato en que vive TODO</span></div>
+    <p class="note"><b>Qué buscás:</b> <i>leer</i> la estructura (no escribirla) — el "camino" <code>contact.phone</code> hasta un dato. <code>{}</code> = objeto, <code>[]</code> = lista. Destraba el mapeo de la base 4.</p>
+    <ul>
+      <li class="item"><input type="checkbox" class="cb"><div class="it-body"><div class="it-top"><span class="tag guia">GUÍA</span><span class="hot">🔥</span><a href="https://aprenderbigdata.com/json/" target="_blank">JSON explicado fácil para principiantes</a></div><div class="it-desc">Aprender Big Data · objetos vs listas</div></div></li>
+      <li class="item"><input type="checkbox" class="cb"><div class="it-body"><div class="it-top"><span class="tag oficial">PRÁCTICO</span><a href="https://developer.mozilla.org/es/docs/Learn_web_development/Core/Scripting/JSON" target="_blank">Trabajando con JSON (ejemplos reales)</a></div><div class="it-desc">MDN</div></div></li>
+    </ul>
+  </div>
+
+  <!-- MCP -->
+  <div class="card" style="--accent:var(--amber)">
+    <div class="htitle"><span class="num">🤖</span><h2>El puente final: Cloud Code arma el n8n</h2></div>
+    <p class="note"><b>Cuando ya tengas las 6 bases para leer y debuggear</b>, esto hace que no tengas que armar a mano. Le describís el flujo y Cloud lo construye, lee su estado y lo corrige.</p>
+    <ul>
+      <li class="item"><input type="checkbox" class="cb"><div class="it-body"><div class="it-top"><span class="tag guia">TUTORIAL ES</span><span class="hot">🔥</span><a href="https://holasimon.substack.com/p/tutorial-crea-flujos-de-n8n-directamente" target="_blank">Crea flujos de n8n directamente con Claude MCP</a></div><div class="it-desc">Hola Simon · en español</div></div></li>
+      <li class="item"><input type="checkbox" class="cb"><div class="it-body"><div class="it-top"><span class="tag guia">TUTORIAL ES</span><a href="https://blog.cloudacademy.ar/n8n-mcp-crea-workflows-de-n8n-desde-claude-code-cursor" target="_blank">n8n-MCP: crea workflows desde Claude Code / Cursor</a></div><div class="it-desc">Cloud Academy AR</div></div></li>
+      <li class="item"><input type="checkbox" class="cb"><div class="it-body"><div class="it-top"><span class="tag repo">REPO</span><a href="https://github.com/czlonkowski/n8n-mcp" target="_blank">czlonkowski/n8n-mcp — el MCP oficial</a></div><div class="it-desc">GitHub · conecta Cloud Code ↔ n8n</div></div></li>
+      <li class="item"><input type="checkbox" class="cb"><div class="it-body"><div class="it-top"><span class="tag repo">SETUP</span><a href="https://github.com/czlonkowski/n8n-mcp/blob/main/docs/CLAUDE_CODE_SETUP.md" target="_blank">Guía de instalación para Claude Code</a></div><div class="it-desc">GitHub · requisitos: n8n corriendo + API key</div></div></li>
+    </ul>
+  </div>
+
+  <!-- ORDER -->
+  <div class="order">
+    <h2>🗺️ Orden sugerido</h2>
+    <p class="pbar-label" style="margin-top:2px">Medio día a día completo, a tu ritmo. <b style="color:var(--txt)">JSON primero</b> porque hace entendibles a las otras.</p>
+    <div class="steps">
+      <div class="step" style="--accent:var(--pink)"><div class="dot">6</div><div class="step-txt"><b>JSON — leer estructura</b><span>la base que destraba el resto</span></div><span class="time">30 min</span></div>
+      <div class="step" style="--accent:var(--blue)"><div class="dot">1·2</div><div class="step-txt"><b>Nodo + Trigger — panorama</b><span>qué es cada cajita y qué arranca el flujo</span></div><span class="time">45 min</span></div>
+      <div class="step" style="--accent:var(--green)"><div class="dot">3</div><div class="step-txt"><b>Webhook 🔥</b><span>el que más se traba — test vs production</span></div><span class="time">45 min</span></div>
+      <div class="step" style="--accent:var(--pink)"><div class="dot">4</div><div class="step-txt"><b>Mapeo 🔥</b><span>el bug #1 real — campo vacío</span></div><span class="time">45 min</span></div>
+      <div class="step" style="--accent:var(--amber)"><div class="dot">5</div><div class="step-txt"><b>Credential</b><span>401/403 = la llave</span></div><span class="time">30 min</span></div>
+      <div class="step" style="--accent:var(--amber)"><div class="dot">🤖</div><div class="step-txt"><b>MCP n8n + Cloud Code</b><span>armás el flujo bobo describiéndolo</span></div><span class="time">1 h</span></div>
+      <div class="step" style="--accent:var(--green)"><div class="dot">✅</div><div class="step-txt"><b>Práctica del doc 01</b><span>rompé el mapeo a propósito y arreglalo</span></div><span class="time">—</span></div>
+    </div>
+  </div>
+
+  <footer>Tu progreso se guarda en este navegador (localStorage). Andrés · ALCONSULTING / APRENDIZAJE</footer>
+</div>
+
+<div class="toast" id="toast">🎉 ¡Completaste las 6 bases!</div>
+
+<script>
+  const KEY='al_6bases_checklist_v1';
+  const boxes=[...document.querySelectorAll('.cb')];
+  boxes.forEach((b,i)=>b.dataset.i=i);
+  const total=boxes.length;
+  document.getElementById('totalCount').textContent=total;
+
+  function save(){localStorage.setItem(KEY,JSON.stringify(boxes.map(b=>b.checked)))}
+  function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'[]');s.forEach((v,i)=>{if(boxes[i])boxes[i].checked=v})}catch(e){}}
+  function render(){
+    const done=boxes.filter(b=>b.checked).length;
+    const pct=Math.round(done/total*100);
+    document.getElementById('doneCount').textContent=done;
+    document.getElementById('ringPct').textContent=pct+'%';
+    document.getElementById('ring').style.setProperty('--p',pct);
+    document.getElementById('pfill').style.width=pct+'%';
+    boxes.forEach(b=>b.closest('.item').classList.toggle('done',b.checked));
+    if(done===total&&total>0){const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3500)}
+  }
+  boxes.forEach(b=>b.addEventListener('change',()=>{save();render()}));
+  document.getElementById('resetBtn').addEventListener('click',()=>{
+    if(confirm('¿Reiniciar todo el progreso?')){boxes.forEach(b=>b.checked=false);save();render()}
+  });
+  load();render();
+</script>
+</body>
+</html>
